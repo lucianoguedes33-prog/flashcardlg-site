@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://flashcardlg.com.br/sitemap.xml
