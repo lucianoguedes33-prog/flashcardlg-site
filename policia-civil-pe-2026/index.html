@@ -719,10 +719,33 @@
 
       <div class="sample" id="demo-cartao">
         <h3 class="one-line">Experimente um cartão completo, do começo ao fim</h3>
-        <p>Estes são <strong style="color:#fff">cartões reais dos baralhos da Polícia Civil de Pernambuco</strong> — escolha o cargo (Agente, Escrivão ou Delegado), responda à questão no estilo Cebraspe e toque em <strong style="color:#fff">Mostrar resposta</strong> para percorrer o cartão inteiro: gabarito comentado, dois exercícios de fixação, mapa mental com a ideia central no centro, resumo e as fontes. No fim, marque como foi a sua lembrança nos botões do Anki — De novo, Difícil, Bom ou Fácil — e veja quando o cartão volta para revisão.</p>
+        <p>Estes são <strong style="color:#fff">cartões reais dos baralhos da Polícia Civil de Pernambuco</strong>, do jeito que eles aparecem no Anki — escolha o cargo (Agente, Escrivão ou Delegado) e <strong style="color:#fff">interaja com o cartão</strong>: o cronômetro está rodando, as alternativas são clicáveis, com som e efeito de acerto ou erro, e o desempenho atualiza na hora. Depois clique em <strong style="color:#fff">“Mostrar resposta”</strong>: o cartão vira e você rola o verso inteiro, na ordem em que ele realmente é, até os botões do fim da leitura.</p>
+        <p style="margin-top:10px">Em cada cartão vem: questão no estilo Cebraspe, gabarito comentado, mapa mental, resumo com 2 exercícios de fixação, fontes identificáveis e o botão “Pergunte ao GPT”.</p>
         <div style="height:20px"></div>
         <div class="pcpe-sel" id="sel"></div>
-        <div class="pcpe-card" id="card"></div>
+        <div class="anki-card" id="card"></div>
+
+        <div class="card-notes">
+          <div class="card-note"><i>1</i><div><b>Cronômetro de tempo de estudo</b><p>Está rodando de verdade, ali no cartão. Teste: <strong style="color:#fff">Pausar</strong> congela a contagem e <strong style="color:#fff">Zerar tempo</strong> recomeça. No Anki, você sempre sabe quanto já estudou na sessão.</p></div></div>
+          <div class="card-note"><i>2</i><div><b>Desempenho local</b><p>Responda à questão e veja <strong style="color:#fff">acertos, erros e aproveitamento</strong> atualizarem na hora, com som de acerto ou erro (dá para desligar). É o seu placar, na sua frente, o tempo todo.</p></div></div>
+          <div class="card-note"><i>3</i><div><b>Botão “Mostrar resposta”</b><p>É o botão que vira o cartão, igual no Anki. Ao clicar, o verso aparece no lugar da frente — é só rolar para baixo: alternativa correta, justificativa, referência, mapa mental, resumo com os 2 exercícios e o “Pergunte ao GPT”, até os botões do fim.</p></div></div>
+        </div>
+
+        <div class="verso-explain" id="verso-explain" hidden>
+          <h4>Você virou o cartão — é assim que ele é por dentro</h4>
+          <p>Role o cartão acima até o fim: <strong>alternativa correta, justificativa com exemplo, a referência da fonte, o mapa mental comentado, o resumo do assunto com os 2 exercícios de fixação</strong> (responda neles, com som de acerto e erro) <strong>e o botão “Pergunte ao GPT”</strong>. No Anki, o mapa mental e o resumo abrem ao tocar no título — aqui já deixamos abertos para você ver tudo de uma vez.</p>
+          <p><strong>Pergunte ao GPT:</strong> tocando no botão no fim do resumo, o ChatGPT abre com a dúvida deste cartão já escrita — concurso, banca, disciplina, questão, alternativas e gabarito. Você só confere, envia e recebe a explicação, sem escrever nada. Teste no botão do cartão: ele funciona de verdade.</p>
+          <p><strong>E no fim da leitura, os quatro botões:</strong> De novo, Difícil, Bom e Fácil ficam na barra do Anki, logo abaixo do cartão — como você está vendo, cada um com o tempo de retorno em cima dele (<strong>1dia(s), 4dia(s), 7dia(s) e 13dia(s)</strong>), exatamente como aparece no Anki. Esses tempos são exemplos reais de um cartão já em revisão: eles variam conforme o seu desempenho, porque o Anki ajusta os intervalos a cada resposta, espaçando cada vez mais o que você acerta. É a sua resposta neles que ensina o aplicativo quando mostrar este cartão de novo. Toque em cada um e veja o efeito:</p>
+          <div class="rating-feedback" aria-live="polite" style="margin-top:16px">
+            <b id="rating-title">Toque num botão do cartão para ver quando ele voltaria.</b>
+            <p id="rating-text">Seja sincero consigo mesmo: quanto mais honesta a resposta, melhor o Anki monta a sua fila de revisões. As questões que você mais erra aparecem mais vezes; as que você já domina espaçam — de repetição em repetição, você acerta cada vez mais.</p>
+          </div>
+          <p style="margin-top:16px">Isso é um cartão inteiro, do começo ao fim. Agora imagine esse cuidado repetido em todos os cartões do seu cargo — 500 deles no Agente e no Escrivão, 950 no Delegado.</p>
+          <div class="verso-actions">
+            <a class="btn" href="#cargos">Escolher meu cargo</a>
+            <button type="button" class="ghost-btn" id="demo-restart">↺ Refazer a demonstração</button>
+          </div>
+        </div>
 
         <div class="deck-show">
           <figure>
@@ -949,65 +972,210 @@ tick();setInterval(tick,1000);})();
 </script>
 <script>
 const CARDS=[{"id": "1-D04-T01-003", "cargo": "1", "disciplina": "Noções de Direito Penal", "topico": "D04-T01", "principal": {"enunciado": "Questão contextualizada · estilo Cebraspe. Condenado faleceu deixando dívidas de reparação do dano reconhecidas na sentença. Segundo a Constituição:", "alternativas": ["Nenhuma consequência patrimonial pode alcançar os sucessores em hipótese alguma.", "Os sucessores respondem ilimitadamente, mesmo além do patrimônio herdado.", "A reparação só é devida se o sucessor também tiver participado do crime.", "A obrigação de reparar pode alcançar os sucessores, até o limite do valor do patrimônio transferido.", "A pena privativa de liberdade deve ser cumprida pelo sucessor mais velho do condenado."], "correta": 3, "justificativa": "O art. 5º, inciso XLV, veda que a pena passe da pessoa do condenado, mas permite estender reparação e perdimento aos sucessores até o limite do patrimônio transferido.", "origem": {"tipo": "autoral", "prioridade": "P5", "fundamento": "Constituição Federal, art. 5º, inciso XLV.", "url_fundamento": null, "motivo": "Questão autoral no estilo Cebraspe, sem reprodução de prova anterior; gabarito provado pelo dispositivo citado no fundamento.", "prova": null}}, "exemplo": "A juíza fixou penas diferentes para os dois coautores porque as condutas de cada um tiveram gravidade distinta.", "mapa": {"centro": "Pessoalidade e individualização da pena", "ramos": [{"titulo": "Pessoalidade", "texto": "Nenhuma pena passará da pessoa do condenado, conforme o art. 5º, inciso XLV, da Constituição."}, {"titulo": "Reparação do dano", "texto": "A obrigação de reparar o dano e a decretação do perdimento de bens podem ser estendidas aos sucessores até o limite do patrimônio transferido."}, {"titulo": "Individualização", "texto": "A lei regulará a individualização da pena e adotará, entre outras, privação ou restrição da liberdade, perda de bens, multa e prestação social alternativa."}, {"titulo": "Armadilha", "texto": "Individualizar não autoriza pena vedada pela Constituição, como pena de caráter perpétuo ou cruel."}], "exemplo": "1) Pessoalidade: A multa penal de André não foi cobrada da esposa de André, porque a pena é pessoal.\n2) Reparação do dano: Os herdeiros de Jorge responderam pela reparação apenas até o valor da herança que receberam de Jorge.\n3) Individualização: A juíza fixou penas diferentes para os dois coautores porque as condutas de cada um tiveram gravidade distinta.\n4) Armadilha: O promotor não pôde pedir prisão perpétua para o réu, ainda que o crime dele fosse gravíssimo.", "estrategia": "Em pessoalidade e individualização da pena, identifique primeiro o dispositivo legal e o elemento que a alternativa troca antes de marcar a resposta.", "alerta": "Individualizar não autoriza pena vedada pela Constituição, como pena de caráter perpétuo ou cruel."}, "resumo": {"texto": "Pessoalidade e individualização da pena: Nenhuma pena passará da pessoa do condenado, conforme o art. 5º, inciso XLV, da Constituição. A obrigação de reparar o dano e a decretação do perdimento de bens podem ser estendidas aos sucessores até o limite do patrimônio transferido. Individualizar não autoriza pena vedada pela Constituição, como pena de caráter perpétuo ou cruel.", "exemplos": ["A multa penal de André não foi cobrada da esposa de André, porque a pena é pessoal.", "A juíza fixou penas diferentes para os dois coautores porque as condutas de cada um tiveram gravidade distinta."], "exercicios": [{"enunciado": "Dois agentes cometeram o mesmo crime, mas um era primário e teve participação menor. A fixação de penas diferentes entre eles decorre diretamente do princípio da:", "alternativas": ["Legalidade estrita das contravenções penais.", "Individualização da pena, previsto no art. 5º, inciso XLVI, da Constituição.", "Territorialidade, previsto no art. 5º do Código Penal.", "Anterioridade, previsto no art. 1º do Código Penal.", "Extraterritorialidade, previsto no art. 7º do Código Penal."], "correta": 1, "justificativa": "Individualizar é ajustar a pena às circunstâncias do fato e do agente, sem tratar igualmente situações desiguais.", "origem": {"tipo": "autoral", "prioridade": "P5", "fundamento": "Constituição Federal, art. 5º, inciso XLVI.", "url_fundamento": null, "motivo": "Questão autoral no estilo Cebraspe, sem reprodução de prova anterior; gabarito provado pelo dispositivo citado no fundamento.", "prova": null}}, {"enunciado": "Entre as penas que a lei pode adotar ao regular a individualização, a Constituição menciona expressamente:", "alternativas": ["Pena de morte para qualquer crime doloso contra a vida.", "Pena de caráter perpétuo para crimes hediondos reincidentes.", "Banimento do condenado para fora do território nacional.", "Trabalhos forçados como forma de cumprimento da pena.", "Privação ou restrição da liberdade, perda de bens, multa, prestação social alternativa e suspensão ou interdição de direitos."], "correta": 4, "justificativa": "O rol do art. 5º, inciso XLVI, traz as cinco espécies; morte, perpétua, banimento e trabalhos forçados são vedados pelo inciso XLVII, ressalvada a morte em guerra declarada.", "origem": {"tipo": "autoral", "prioridade": "P5", "fundamento": "Constituição Federal, art. 5º, incisos XLVI e XLVII.", "url_fundamento": null, "motivo": "Questão autoral no estilo Cebraspe, sem reprodução de prova anterior; gabarito provado pelo dispositivo citado no fundamento.", "prova": null}}]}, "revisado": true, "_cargo_nome": "Agente de Polícia", "_preco": "R$ 45,00", "_total": "500 cartões"}, {"id": "3-D10-T01-003", "cargo": "3", "disciplina": "Noções de Arquivologia", "topico": "D10-T01", "principal": {"enunciado": "Questão contextualizada · estilo Cebraspe. Assinale a alternativa que apresenta o conceito legal de gestão de documentos.", "alternativas": ["Serviço de digitalização de papéis para liberar espaço físico, com destruição imediata de todos os originais.", "Rotina de protocolo limitada ao recebimento de correspondências e à distribuição interna entre setores do órgão.", "Trabalho de restauração de documentos danificados, executado apenas quando o acervo já atingiu valor histórico.", "Conjunto de procedimentos e operações técnicas de produção, tramitação, uso, avaliação e arquivamento documental.", "Atividade de guardar documentos antigos em depósito, sem controle de produção, tramitação ou avaliação de prazos."], "correta": 3, "justificativa": "É a definição do art. 3º: produção, tramitação, uso, avaliação e arquivamento em fase corrente e intermediária.", "origem": {"tipo": "autoral", "prioridade": "P5", "fundamento": "Lei nº 8.159/1991, art. 3º.", "url_fundamento": "https://www.planalto.gov.br/ccivil_03/leis/l8159.htm", "motivo": "Questão autoral no estilo Cebraspe, sem reprodução de prova anterior; gabarito provado pela fonte citada no fundamento.", "prova": null}}, "exemplo": "A comissão avaliou as cópias de ofícios de 2015 e identificou quais já podiam seguir para eliminação autorizada.", "mapa": {"centro": "Gestão de documentos: conceito e operações", "ramos": [{"titulo": "Conjunto de procedimentos", "texto": "Gestão de documentos é o conjunto de procedimentos e operações técnicas sobre os documentos, e não um ato isolado de guardar."}, {"titulo": "Produção e tramitação", "texto": "A gestão alcança a produção e a tramitação dos documentos, acompanhando o documento desde o nascimento até o destino final."}, {"titulo": "Uso e avaliação", "texto": "A gestão compreende o uso e a avaliação dos documentos, decidindo prazos de guarda e destinação com critério técnico."}, {"titulo": "Destino final", "texto": "A gestão visa à eliminação ou ao recolhimento para guarda permanente, conforme o valor que a avaliação reconhecer no documento."}], "exemplo": "1) Conjunto de procedimentos: Na Delegacia de Paulista, Mariana controlava produção, tramitação e arquivamento dos procedimentos com registro de cada etapa.\n2) Produção e tramitação: O ofício 88/2026 foi produzido, protocolado e tramitou entre a delegacia de Camaragibe e o Instituto de Criminalística.\n3) Uso e avaliação: A comissão avaliou as cópias de ofícios de 2015 e identificou quais já podiam seguir para eliminação autorizada.\n4) Destino final: Na Delegacia de Jaboatão, os inquéritos de valor histórico foram recolhidos para guarda permanente, enquanto as vias sem valor aguardaram eliminação.", "estrategia": "Em gestão de documentos: conceito e operações, identifique primeiro a fonte e o elemento que a alternativa troca antes de marcar a resposta.", "alerta": "A gestão visa à eliminação ou ao recolhimento para guarda permanente, conforme o valor que a avaliação reconhecer no documento."}, "resumo": {"texto": "Gestão de documentos: conceito e operações: Gestão de documentos é o conjunto de procedimentos e operações técnicas sobre os documentos, e não um ato isolado de guardar. A gestão alcança a produção e a tramitação dos documentos, acompanhando o documento desde o nascimento até o destino final. A gestão visa à eliminação ou ao recolhimento para guarda permanente, conforme o valor que a avaliação reconhecer no documento.", "exemplos": ["Na Delegacia de Paulista, Mariana controlava produção, tramitação e arquivamento dos procedimentos com registro de cada etapa.", "A comissão avaliou as cópias de ofícios de 2015 e identificou quais já podiam seguir para eliminação autorizada."], "exercicios": [{"enunciado": "A gestão de documentos, na definição legal, tem por finalidade última:", "alternativas": ["Concentrar os documentos na sala do gestor, para consulta exclusiva da chefia e dos servidores mais antigos.", "Viabilizar a eliminação dos documentos sem valor ou o recolhimento dos permanentes para guarda definitiva.", "Manter todos os documentos para sempre no órgão produtor, vedada qualquer eliminação de papéis administrativos.", "Transferir todo o acervo ao Arquivo Nacional ao fim de cada ano, independentemente do valor dos documentos.", "Substituir o papel pelo meio digital em todos os órgãos, com eliminação automática dos documentos originais."], "correta": 1, "justificativa": "O art. 3º fecha a definição: visando à eliminação ou ao recolhimento para guarda permanente.", "origem": {"tipo": "autoral", "prioridade": "P5", "fundamento": "Lei nº 8.159/1991, art. 3º.", "url_fundamento": "https://www.planalto.gov.br/ccivil_03/leis/l8159.htm", "motivo": "Questão autoral no estilo Cebraspe, sem reprodução de prova anterior; gabarito provado pela fonte citada no fundamento.", "prova": null}}, {"enunciado": "Em qual fase a gestão de documentos atua, segundo a definição da Lei nº 8.159/1991?", "alternativas": ["Apenas na fase permanente, depois que os documentos já foram recolhidos à instituição arquivística pública.", "Somente na fase corrente, encerrando-se quando o documento deixa de ser consultado com frequência pelo órgão.", "Exclusivamente após a eliminação, para registrar em ata os documentos que foram destruídos pelo órgão produtor.", "Nas fases de produção e de publicação, sem alcançar avaliação, arquivamento ou destinação dos documentos.", "Nas fases corrente e intermediária, preparando a eliminação ou o recolhimento para guarda permanente."], "correta": 4, "justificativa": "O arquivamento referido no art. 3º é o de fase corrente e intermediária, com destino de eliminação ou recolhimento.", "origem": {"tipo": "autoral", "prioridade": "P5", "fundamento": "Lei nº 8.159/1991, art. 3º.", "url_fundamento": "https://www.planalto.gov.br/ccivil_03/leis/l8159.htm", "motivo": "Questão autoral no estilo Cebraspe, sem reprodução de prova anterior; gabarito provado pela fonte citada no fundamento.", "prova": null}}]}, "revisado": true, "_cargo_nome": "Escrivão de Polícia", "_preco": "R$ 45,00", "_total": "500 cartões"}, {"id": "2-D01-T01-001", "cargo": "2", "disciplina": "Direito Constitucional", "topico": "D01-T01", "principal": {"enunciado": "Questão contextualizada · estilo Cebraspe. Um delegado sustenta que determinada lei estadual é inválida apenas por contrariar valor mencionado no preâmbulo da Constituição Federal. À luz da jurisprudência do STF, assinale a opção correta.", "alternativas": ["O preâmbulo não possui força normativa autônoma, de modo que a invalidade deve ser demonstrada a partir de norma constitucional dotada de normatividade.", "O preâmbulo tem a mesma força das cláusulas pétreas e pode, sozinho, invalidar qualquer lei estadual.", "O preâmbulo prevalece sobre o corpo permanente da Constituição em caso de conflito entre ambos.", "O preâmbulo só pode ser invocado em controle concentrado perante o Supremo Tribunal Federal.", "O preâmbulo foi revogado pelas emendas constitucionais posteriores a 1988."], "correta": 0, "justificativa": "Na ADI 2.076, o STF assentou que o preâmbulo não possui força normativa, servindo como vetor interpretativo, e não como parâmetro autônomo de invalidade.", "origem": {"tipo": "autoral", "prioridade": "P5", "fundamento": "CF/1988 (texto oficial do Planalto, redação vigente), preâmbulo (localizador: preâmbulo); STF, ADI 2.076, julgamento sobre a força normativa do preâmbulo.", "url_fundamento": null, "motivo": "Questão autoral no estilo Cebraspe, sem reprodução de prova anterior; gabarito provado pelo dispositivo citado no fundamento.", "prova": null}}, "exemplo": "Exemplo de prova: Uma lei ordinária que pretendesse abolir o voto direto esbarraria na supremacia formal da Constituição.", "mapa": {"centro": "Objeto e supremacia da Constituição", "ramos": [{"titulo": "Objeto do direito constitucional", "texto": "O direito constitucional estuda a organização do Estado, a repartição de competências, os direitos fundamentais e os limites ao exercício do poder político."}, {"titulo": "Supremacia formal", "texto": "A Constituição ocupa o topo do ordenamento porque só pode ser alterada pelo procedimento especial e mais gravoso do artigo 60, e não por lei ordinária."}, {"titulo": "Rigidez e cláusulas pétreas", "texto": "Além do quórum qualificado de emenda, o artigo 60, § 4º, retira determinadas matérias até mesmo do poder de reforma constitucional."}, {"titulo": "Preâmbulo sem força normativa", "texto": "O preâmbulo enuncia valores e propósitos dos constituintes, mas, segundo o STF na ADI 2.076, não possui força normativa autônoma."}], "exemplo": "1) Objeto do direito constitucional: Um delegado que fundamenta uma prisão no artigo 5º, inciso LXI, aplica direito constitucional ao caso concreto.\n2) Supremacia formal: Uma lei ordinária que pretendesse abolir o voto direto esbarraria na supremacia formal da Constituição.\n3) Rigidez e cláusulas pétreas: Uma proposta de emenda para abolir a separação de Poderes é inadmissível pelo artigo 60, § 4º, inciso III.\n4) Preâmbulo sem força normativa: Invocar apenas o preâmbulo para anular uma lei estadual não basta, conforme decidiu o STF na ADI 2.076.", "estrategia": "Localize o dispositivo, confira órgão, quórum, prazo, condição e ressalva, e só então elimine as alternativas que trocam um único elemento do texto.", "alerta": "No nível Delegado a banca combina dois dispositivos e troca a ressalva final; alternativa quase toda certa com um elemento invertido continua errada."}, "resumo": {"texto": "Supremacia, rigidez e cláusulas pétreas explicam por que a Constituição de 1988 é classificada como rígida e, para parte da doutrina, super-rígida. O preâmbulo orienta a interpretação, mas não cria obrigação autônoma, como firmou o STF na ADI 2.076.", "exemplos": ["Armadilha de prova: O preâmbulo tem a mesma força das cláusulas pétreas e pode, sozinho, invalidar qualquer lei estadual.", "Armadilha de prova: aprovação por maioria simples em sessão unicameral do Congresso Nacional."], "exercicios": [{"enunciado": "A rigidez da Constituição de 1988 decorre, em especial, do fato de que a sua alteração formal exige", "alternativas": ["autorização prévia do Supremo Tribunal Federal e aprovação por maioria simples da Câmara dos Deputados.", "procedimento especial previsto no artigo 60, com aprovação em dois turnos, por três quintos dos membros de cada Casa do Congresso Nacional.", "aprovação por maioria simples em sessão unicameral do Congresso Nacional.", "referendo popular obrigatório após aprovação por maioria absoluta das duas Casas.", "sanção do presidente da República após aprovação por dois terços do Senado Federal."], "correta": 1, "justificativa": "O artigo 60, § 2º, exige discussão e votação em cada Casa, em dois turnos, com aprovação por três quintos dos respectivos membros.", "origem": {"tipo": "autoral", "prioridade": "P5", "fundamento": "CF/1988 (texto oficial do Planalto, redação vigente), art. 60, § 2º.", "url_fundamento": null, "motivo": "Questão autoral no estilo Cebraspe, sem reprodução de prova anterior; gabarito provado pelo dispositivo citado no fundamento.", "prova": null}}, {"enunciado": "Assinale a opção que apresenta matéria insuscetível de deliberação por proposta de emenda constitucional tendente a aboli-la.", "alternativas": ["A ordem econômica e os princípios gerais da atividade econômica.", "A organização da seguridade social e o financiamento da saúde pública.", "A forma federativa de Estado, os direitos e garantias individuais e a separação de Poderes.", "A organização dos ministérios e a estrutura interna da Presidência da República.", "O sistema tributário nacional e a repartição de receitas entre os entes federativos."], "correta": 2, "justificativa": "O artigo 60, § 4º, incisos I, III e IV, veda deliberação de proposta tendente a abolir a forma federativa, a separação de Poderes e os direitos e garantias individuais.", "origem": {"tipo": "autoral", "prioridade": "P5", "fundamento": "CF/1988 (texto oficial do Planalto, redação vigente), art. 60, § 4º, incisos I, III e IV.", "url_fundamento": null, "motivo": "Questão autoral no estilo Cebraspe, sem reprodução de prova anterior; gabarito provado pelo dispositivo citado no fundamento.", "prova": null}}]}, "revisado": true, "_cargo_nome": "Delegado de Polícia", "_preco": "R$ 60,00", "_total": "950 cartões"}], L="ABCDE";
-let cur=0, hits=0, tries=0, secs=0, timer=null, answered=false;
+let cur=0, secs=0, timer=null, timerRunning=false, score={good:0,bad:0}, soundOn=true, audioCtx=null;
 const $=id=>document.getElementById(id);
-function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
-function beep(ok){try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=ok?880:220;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.12,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.35);o.start();o.stop(a.currentTime+.35)}catch(e){}}
-function altHTML(q,prefix){return q.alternativas.map((a,i)=>`<button class="alt" data-p="${prefix}" data-i="${i}"><b>${L[i]}</b><span>${esc(a)}</span></button>`).join("")}
-function fontes(c){const s=[];const add=o=>{if(o&&o.fundamento&&!s.includes(o.fundamento))s.push(o.fundamento)};add(c.principal.origem);c.resumo.exercicios.forEach(e=>add(e.origem));return s}
+const LOGO="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAMAAABrrFhUAAADAFBMVEUBEjH5/fwADi8CJS8AAAAMyW0ENS4J023S/uwpxnkruHcDRjEyx4UUum2v+dYqp3FKyIwEVjYLJ0YAJhsQdk9N1ZIOZ0oSNkkAGhspl2wThlUGGUE01YcEyF2V9so1uYRy5a4rRk+J57hu2KhKuYoNWEbV5ekapmcal2QANRsl03oFZDu6/eK1xs0qiWqTpq4pOEwTlFpJWWpTZ3AABxtxho2S68SuuccRR0dteYrP2eTk6vQaiGLH1dmNmajF/NxLqIpqyZhm1pqL2bEVN2I0VVdY1qSq68ssR2kwaG4ueGRFt3mN8rwtV2tYdnh1lZVxyKm51NMnaVYVRmcB0V6atLVRmI9CxXylt7ujqrkkKkUndlglhltOeYuDmJvCytZUaYRO4ZVktpQDp1gIvFwx4odEp3pb46UiODw0qYJLi41ldnx18riDjJqJya8AQR0be2Qdy4FDhHR7i6MZVmdCVltMl3hja3xpboZmt6saaWg2ZoM9d4lBSV1ETGVuqayFi6IVL2AKcT4jKD0m4H1ckalUpqJex7Fhk6du4J6nrsTK490f0oAjPmM5gIMil106noNejaZcsKZjoYt688GaqsGCsZyY08Gnzb6g777DzuMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWW62gAAABAHRSTlP/////AP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPxJKHQAAHopJREFUeNrtnQdj20aWgGGABAkQJMBeRImiSKqLala1JMtFtiVbrnFviS+buimbyybb9273tl/vd7/23ptBJQGQAElQ5SaJ7MSRzffN69OYkJfBnIrhTaSzJbt3CsyZlN4DA+asSt8tA+YMS98VA+aMi98RAXPmxe+AgDkP8rsRYM6D+G4ImHMivyMB5pyI74iAOT/y2xNgzpH8tgSY8yS/HQGmV/FZliVf8Af8V/2/sqcDAdPr9J82AIw7AO/yO2JhT4cZMIOx/9MKwLe4hjWcNk/I9GP+TxkAxgmAX8HVH1m3cWIJMHbys7b+rZMcpwgA0wkAa4loFumMefci/0mDYAegLbjrMrUJZ28GpwkA0w7AKpGd2LaSsIYDdP2WE2cGLgAYHwDYUw/Azr87SmQbAU8ZAMYKoD3BZV20wIcDPLGRgLH1gKw2pe6SWBzAqQbQOplMd5J4AnBCE0J7AF1KcmYAtHl1xwlvkYPtktoJrgmY1hywXX4XAN3qzfkGcLKrQqbdAtx8npNEpxMAYwvAPe0z/RfTL51K6W0BMD4AsKd0+nUAHbTZ5hfNDQP2FMuPBPwBOK19kG4AdJH4My3JEMs69sROAwDGKwBr9/N0A2BaAbCtRZBj1LexiTMEgO0WgPv89wcA1zoCA+DY/2TaU6N+OkEiIuc+AgLQaQyiCcR1PVRUPQKwc28eP7xJ2t4A2AnpBkBVhX7ahLXFeQIAeFCHQACwdt7QFoCPFWKXeXaXvY8IzP69/VdHRpiOdYN/5+do6F3qBtMPDCcPgEdD6BWBF/t1cPrmBkLgAHpWgv8HYNZlz/KzHXymHwJpjuPhB57nAyFwAgGkyQ8qAD4IAJ1lN/2f7Vbj1wXayc/jSM/wxuCMn50IAEz/ANgOno/B38lkMhazUnBUBqZXAJ6MxZw59SA8LYDaJz89MzMD0ucymUxuzsrAVQkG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";
+function esc(s){return String(s??"").replace(/[&<>\"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function pad(n){return (n<10?"0":"")+n}
+function cleanQ(q){return q.replace(/^Questão contextualizada · estilo Cebraspe\.\s*/,"")}
+function tone(freq,startAt,dur,type,vol){var o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(freq,startAt);g.gain.setValueAtTime(0.0001,startAt);g.gain.exponentialRampToValueAtTime(vol,startAt+0.02);g.gain.exponentialRampToValueAtTime(0.0001,startAt+dur);o.connect(g);g.connect(audioCtx.destination);o.start(startAt);o.stop(startAt+dur+0.05)}
+function playFeedbackSound(ok){if(!soundOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();var t=audioCtx.currentTime+0.01;if(ok){[523.25,659.25,783.99,1046.5].forEach(function(f,i){tone(f,t+i*0.085,0.42,"triangle",0.16);tone(f*2,t+i*0.085,0.25,"sine",0.045)})}else{tone(233.08,t,0.22,"triangle",0.14);tone(174.61,t+0.16,0.34,"triangle",0.14);tone(116.54,t+0.16,0.34,"sine",0.07)}}catch(e){}}
+var reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function confettiBurst(quiz,anchor){if(reducedMotion||!anchor.animate)return;var qRect=quiz.getBoundingClientRect(),aRect=anchor.getBoundingClientRect();var cx=aRect.left-qRect.left+aRect.width/2,cy=aRect.top-qRect.top+aRect.height/2;var colors=["#00c853","#19e07a","#f5c65b","#1f66b8","#7dd3fc"];for(var i=0;i<22;i++){var piece=document.createElement("span");piece.className="confetti-piece";piece.setAttribute("aria-hidden","true");var size=6+Math.random()*6;piece.style.width=size+"px";piece.style.height=(size*(Math.random()>0.5?1:0.45))+"px";piece.style.left=cx+"px";piece.style.top=cy+"px";piece.style.background=colors[i%colors.length];quiz.appendChild(piece);var angle=Math.random()*Math.PI*2,dist=70+Math.random()*130,dx=Math.cos(angle)*dist,dy=Math.sin(angle)*dist*0.7-50;var anim=piece.animate([{transform:"translate(-50%,-50%) rotate(0deg)",opacity:1},{transform:"translate(calc(-50% + "+dx+"px), calc(-50% + "+(dy+90)+"px)) rotate("+(Math.random()*540-270)+"deg)",opacity:0}],{duration:850+Math.random()*450,easing:"cubic-bezier(.15,.8,.4,1)"});anim.onfinish=(function(el){return function(){el.remove()}})(piece)}}
+function altHTML(q){return q.alternativas.map((a,i)=>`<button type="button" class="alt" data-correct="${i===q.correta?1:0}"><b>${L[i]}</b> ${esc(a)}</button>`).join("")}
+function paintTimer(){var el=$("study-timer");if(el)el.textContent=pad(Math.floor(secs/3600))+":"+pad(Math.floor(secs%3600/60))+":"+pad(secs%60)}
+function startTimer(){if(timerRunning)return;timerRunning=true;var b=$("timer-toggle");if(b){b.textContent="Pausar";b.setAttribute("aria-pressed","false")}timer=setInterval(function(){secs++;paintTimer()},1000)}
+function pauseTimer(){timerRunning=false;var b=$("timer-toggle");if(b){b.textContent="Continuar";b.setAttribute("aria-pressed","true")}if(timer)clearInterval(timer)}
+function paintScore(){if(!$("score-good"))return;$("score-good").textContent=score.good;$("score-bad").textContent=score.bad;var total=score.good+score.bad;$("score-acc").textContent=total?Math.round(score.good/total*100)+"%":"—"}
 function render(){
- const c=CARDS[cur];answered=false;secs=0;clearInterval(timer);
+ const c=CARDS[cur];secs=0;clearInterval(timer);timerRunning=false;score={good:0,bad:0};
  $("sel").innerHTML=CARDS.map((x,i)=>`<button class="${i===cur?'on':''}" onclick="pick(${i})">${esc(x._cargo_nome)}<small>${esc(x.disciplina)} · ${esc(x._total)} · ${esc(x._preco)}</small></button>`).join("");
- const ex=c.resumo.exercicios.map((e,i)=>`<div class="ex"><p class="q"><b>Exercício ${i+1}.</b> ${esc(e.enunciado)}</p>${altHTML(e,'ex'+i)}<div class="just" id="just${i}"><b>Gabarito: ${L[e.correta]}.</b> ${esc(e.justificativa)}</div></div>`).join("");
- const branches=c.mapa.ramos.map(r=>`<div class="branch"><h3>${esc(r.titulo)}</h3><p>${esc(r.texto)}</p></div>`).join("");
- const gpt="https://chatgpt.com/?q="+encodeURIComponent("Explique esta questão de concurso e o gabarito: "+c.principal.enunciado+" Alternativas: "+c.principal.alternativas.map((a,i)=>L[i]+") "+a).join(" "));
+ const p=c.principal, q=cleanQ(p.enunciado);
+ const branches=c.mapa.ramos.map((r,i)=>`<div class="branch b${i+1}"><h5>${esc(r.titulo)}</h5><p>${esc(r.texto)}</p></div>`).join("");
+ const mapEx=c.mapa.exemplo.split("\n").filter(Boolean).map(l=>{var m=l.match(/^\d+\)\s*([^:]+):\s*(.*)$/);return m?`<div><b>${esc(m[1])}:</b> ${esc(m[2])}</div>`:`<div>${esc(l)}</div>`}).join("");
+ const ex=c.resumo.exercicios.map((e,i)=>`
+                  <div class="exercise">
+                    <p class="ex-num">Questão ${i+1} de 2</p>
+                    <p class="ex-type">Questão contextualizada · estilo Cebraspe</p>
+                    <p class="q" style="font-weight:700">${esc(cleanQ(e.enunciado))}</p>
+                    <div class="quiz" data-quiz="ex${i+1}">
+                      <div class="alts">${altHTML(e)}</div>
+                      <div class="quiz-feedback" hidden aria-live="polite">
+                        <b data-verdict>Gabarito: ${L[e.correta]}) ${esc(e.alternativas[e.correta])}</b>
+                        <p>${esc(e.justificativa)}</p>
+                        <p class="ex-note">${esc(e.origem.fundamento)} Treino complementar — não altera o placar nem o agendamento.</p>
+                      </div>
+                    </div>
+                  </div>`).join("");
+ const gpt="https://chatgpt.com/?q="+encodeURIComponent("Concurso Polícia Civil de Pernambuco 2026, banca Cebraspe. Cargo: "+c._cargo_nome+". Disciplina: "+c.disciplina+". Tema: "+c.mapa.centro+". Questão: "+q+"\n"+p.alternativas.map((a,i)=>L[i]+") "+a).join("\n")+"\nGabarito: "+L[p.correta]+") "+p.alternativas[p.correta]+". Explique a resposta e as pegadinhas, dê exemplos e verifique fontes oficiais e legislação vigente.");
+ const srcUrl=p.origem.url_fundamento?` · <a href="${esc(p.origem.url_fundamento)}" target="_blank" rel="noopener noreferrer">Fonte de referência ↗</a>`:"";
  $("card").innerHTML=`
- <div class="chead"><div class="brand"><img src="../assets/logo-flash-cards-lg.png" alt="">Flash Cards LG</div>
- <div class="meta">${esc(c._cargo_nome)} · ${esc(c.disciplina)}<br>Cartão ${esc(c.id)} · Preparatório independente</div>
- <div class="timer"><span id="clock">00:00</span><button onclick="pauseT(this)">Pausar</button><button onclick="secs=0">Zerar</button></div></div>
- <span class="tag">Questão no estilo Cebraspe · fonte em cada questão</span>
- <p class="q">${esc(c.principal.enunciado)}</p>
- ${altHTML(c.principal,'main')}
- <div class="feedback" id="fb"></div>
- <div class="perf" id="perf">Desempenho nesta prévia: ${hits} acerto(s) em ${tries} resposta(s).</div>
- <button class="show" id="showBtn" onclick="showBack()">Mostrar resposta</button>
- <div class="back" id="back">
-  <h2>Gabarito comentado</h2>
-  <div class="gab"><p><b>Resposta correta: ${L[c.principal.correta]}.</b> ${esc(c.principal.justificativa)}</p><p>${esc(c.exemplo)}</p></div>
-  <h2>Fixe com dois exercícios</h2>${ex}
-  <h2>Mapa mental</h2>
-  <div class="map"><div class="center">${esc(c.mapa.centro)}</div>${branches}</div>
-  <p>${esc(c.mapa.exemplo).replace(/\n/g,"<br>")}</p>
-  <p><b>Estratégia:</b> ${esc(c.mapa.estrategia)}</p>
-  <p><b>Alerta:</b> ${esc(c.mapa.alerta)}</p>
-  <h2>Resumo</h2><p>${esc(c.resumo.texto)}</p>
-  <ul>${c.resumo.exemplos.map(e=>`<li>${esc(e)}</li>`).join("")}</ul>
-  <h2>Fontes</h2><div class="src">${fontes(c).map(f=>`<p>${esc(f)}</p>`).join("")}</div>
-  <a class="gpt" target="_blank" rel="noopener" href="${gpt}">Pergunte ao GPT</a>
-  <div class="review">
-   ${[["De novo","1 dia"],["Difícil","4 dias"],["Bom","7 dias"],["Fácil","13 dias"]].map(r=>`<div><span>${r[1]}</span><button onclick="review('${r[0]}')">${r[0]}</button></div>`).join("")}
-  </div>
-  <div class="done" id="done"></div>
- </div>`;
- document.querySelectorAll(".alt").forEach(b=>b.onclick=()=>answer(b));
- timer=setInterval(()=>{secs++;const el=$("clock");if(el)el.textContent=String(Math.floor(secs/60)).padStart(2,"0")+":"+String(secs%60).padStart(2,"0")},1000);
+          <div class="anki-head">
+            <div class="anki-meta">
+              <span class="anki-brand">
+                <img class="logo-real" src="${LOGO}" alt="Logo Flash Cards LG" width="256" height="256" />
+                <span class="anki-brand-copy">
+                  <span class="anki-ministry">POLÍCIA CIVIL DE PERNAMBUCO <span class="anki-year">2026</span></span>
+                  <span class="anki-sub">Flash Cards LG · Preparatório independente</span>
+                </span>
+              </span>
+              <span class="anki-board">Banca: Cebraspe</span>
+            </div>
+            <p class="anki-course">${esc(c.disciplina)}</p>
+            <p class="anki-subject"><b>Assunto:</b> ${esc(c.mapa.centro)}</p>
+            <div class="anki-clock">
+              <p class="anki-clock-read">Tempo de estudo <strong id="study-timer" role="timer" aria-label="Tempo de estudo">00:00:00</strong></p>
+              <div class="anki-clock-actions">
+                <button type="button" id="timer-toggle" aria-pressed="false">Pausar</button>
+                <button type="button" id="timer-reset" class="light">Zerar tempo</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="anki-body">
+            <div class="scorebar" aria-live="polite">
+              <span class="score-label">Desempenho local:</span>
+              <span class="score-good">Acertos: <b id="score-good">0</b></span>
+              <span class="score-bad">Erros: <b id="score-bad">0</b></span>
+              <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="true">Som ligado</button>
+              <span class="score-acc">Aproveitamento: <b id="score-acc">—</b></span>
+              <button type="button" class="score-reset" id="score-reset">Zerar</button>
+            </div>
+
+            <div class="anki-front" id="anki-front">
+              <p class="anki-label">Assinale uma alternativa</p>
+              <p class="anki-type">Questão contextualizada · estilo Cebraspe</p>
+              <p class="anki-question">${esc(q)}</p>
+              <div class="quiz" data-quiz="principal">
+                <div class="alts anki-alts">${altHTML(p)}</div>
+                <div class="quiz-feedback answer-reveal" hidden aria-live="polite">
+                  <p class="ar-label">Gabarito comentado</p>
+                  <strong data-verdict>${L[p.correta]}) ${esc(p.alternativas[p.correta])}</strong>
+                  <p>${esc(p.justificativa)}</p>
+                </div>
+              </div>
+              <p class="anki-hint">Selecione A–E. Depois, use Mostrar resposta para conferir os recursos e registrar a revisão no Anki.</p>
+            </div>
+
+            <div class="anki-back" id="anki-back" hidden>
+              <p class="anki-type" style="margin-top:20px">Questão contextualizada · estilo Cebraspe</p>
+              <p class="anki-question">${esc(q)}</p>
+
+              <p class="back-label">Alternativa correta</p>
+              <p class="back-reply">${L[p.correta]}) ${esc(p.alternativas[p.correta])}</p>
+
+              <p class="back-label">Justificativa</p>
+              <div class="back-just">
+                <p>${esc(p.justificativa)}</p>
+                <p><strong>Exemplo prático</strong> — ${esc(c.exemplo)}</p>
+              </div>
+
+              <div class="back-source">
+                <p><strong>Referência:</strong> ${esc(p.origem.fundamento)}${srcUrl}</p>
+              </div>
+
+              <details class="tool-panel" open>
+                <summary>Mapa mental comentado</summary>
+                <div class="tool-body">
+                  <div class="mindmap">
+                    <div class="mindmap-center">${esc(c.mapa.centro)}</div>
+                    <div class="mindmap-stem" aria-hidden="true"></div>
+                    <div class="mindmap-branches">${branches}</div>
+                  </div>
+                  <h5>Exemplo do mapa</h5>
+                  <div class="map-examples">${mapEx}</div>
+                  <div class="coach">
+                    <b>Estratégia de prova</b>
+                    <p>${esc(c.mapa.estrategia)}</p>
+                    <p><strong>Fique atento:</strong> ${esc(c.mapa.alerta)}</p>
+                  </div>
+                </div>
+              </details>
+
+              <details class="tool-panel ms-summary-panel" open>
+                <summary>Resumo deste assunto</summary>
+                <div class="tool-body">
+                  <h5>${esc(c.mapa.centro)}</h5>
+                  <p>${esc(c.resumo.texto)}</p>
+                  <h5>Dois exemplos para fixar</h5>
+                  <div class="map-examples">${c.resumo.exemplos.map((e,i)=>`<div><b>Exemplo ${i+1}:</b> ${esc(e)}</div>`).join("")}</div>
+                  <h5>Teste seu aprendizado</h5>${ex}
+                  <a class="gpt-real" id="gpt-link" href="${gpt}" target="_blank" rel="noopener noreferrer">Pergunte ao GPT <span>↗</span></a>
+                </div>
+              </details>
+
+              <p class="back-hint">Registre a dificuldade nos botões de revisão do Anki. O placar local não substitui o agendamento.</p>
+            </div>
+          </div>
+
+          <div class="anki-card-foot">
+            <span>${esc(c._cargo_nome)} · ${esc(c.id)} · Versão 3.1 · Estilo Cebraspe</span>
+            <span>Flash Cards <b>LG</b> · © 2026 · Direitos reservados · Material independente</span>
+          </div>
+
+          <div class="anki-bar">
+            <p class="anki-counts" aria-hidden="true"><span class="n-new">${esc(c._total.split(" ")[0])}</span> + <span class="n-learn">0</span> + <span class="n-review">0</span></p>
+            <div class="anki-bar-state" id="bar-front">
+              <button type="button" class="show-answer" id="show-answer">Mostrar resposta</button>
+            </div>
+            <div class="anki-bar-state" id="bar-back" hidden>
+              <div class="rating-bar" role="group" aria-label="Botões de revisão do Anki">
+                <div class="rating-item"><span class="rating-time" aria-hidden="true">1dia(s)</span><button type="button" class="rating-btn" data-rating="again" aria-pressed="false" aria-label="De novo — volta em 1 dia">De novo</button></div>
+                <div class="rating-item"><span class="rating-time" aria-hidden="true">4dia(s)</span><button type="button" class="rating-btn" data-rating="hard" aria-pressed="false" aria-label="Difícil — volta em 4 dias">Difícil</button></div>
+                <div class="rating-item"><span class="rating-time" aria-hidden="true">7dia(s)</span><button type="button" class="rating-btn" data-rating="good" aria-pressed="false" aria-label="Bom — volta em 7 dias">Bom</button></div>
+                <div class="rating-item"><span class="rating-time" aria-hidden="true">13dia(s)</span><button type="button" class="rating-btn" data-rating="easy" aria-pressed="false" aria-label="Fácil — volta em 13 dias">Fácil</button></div>
+              </div>
+            </div>
+          </div>`;
+ bindCard();
+ paintTimer();paintScore();startTimer();
+ var ve=$("verso-explain");if(ve)ve.hidden=true;
+}
+function bindCard(){
+ $("timer-toggle").addEventListener("click",function(){if(timerRunning)pauseTimer();else startTimer()});
+ $("timer-reset").addEventListener("click",function(){secs=0;paintTimer()});
+ var st=$("sound-toggle");
+ st.textContent=soundOn?"Som ligado":"Som desligado";st.setAttribute("aria-pressed",soundOn?"true":"false");
+ st.addEventListener("click",function(){soundOn=!soundOn;st.textContent=soundOn?"Som ligado":"Som desligado";st.setAttribute("aria-pressed",soundOn?"true":"false");if(soundOn){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume()}catch(e){}}});
+ $("score-reset").addEventListener("click",function(){score={good:0,bad:0};paintScore()});
+ var showBtn=$("show-answer");
+ document.querySelectorAll("#card .quiz").forEach(function(quiz){
+  var key=quiz.getAttribute("data-quiz"),alts=quiz.querySelectorAll(".alt"),feedback=quiz.querySelector(".quiz-feedback"),verdict=quiz.querySelector("[data-verdict]"),baseVerdict=verdict.textContent;
+  alts.forEach(function(btn){btn.addEventListener("click",function(){
+   if(btn.disabled)return;
+   var ok=btn.getAttribute("data-correct")==="1",correctBtn=null;
+   alts.forEach(function(b){b.disabled=true;if(b.getAttribute("data-correct")==="1"){b.classList.add("right");correctBtn=b}});
+   function addMark(el,symbol){var mark=document.createElement("span");mark.className="alt-mark";mark.setAttribute("aria-hidden","true");mark.textContent=symbol;el.appendChild(mark)}
+   if(ok){btn.classList.add("celebrate");addMark(btn,"✓");confettiBurst(quiz,btn)}
+   else{btn.classList.add("wrong","shake");addMark(btn,"✕");if(correctBtn){correctBtn.classList.add("reveal-correct");addMark(correctBtn,"✓")}}
+   var oldBadge=feedback.querySelector(".verdict-badge");if(oldBadge)oldBadge.remove();
+   var badge=document.createElement("span");badge.className="verdict-badge "+(ok?"is-right":"is-wrong");badge.textContent=ok?"✓ ACERTOU!":"✕ ERROU — a certa está em verde";feedback.insertBefore(badge,feedback.firstChild);
+   feedback.classList.toggle("is-right",ok);feedback.classList.toggle("is-wrong",!ok);
+   verdict.textContent=baseVerdict;feedback.hidden=false;playFeedbackSound(ok);
+   if(key==="principal"){if(ok)score.good++;else score.bad++;paintScore();showBtn.classList.remove("pulse");void showBtn.offsetWidth;showBtn.classList.add("pulse")}
+  })});
+ });
+ showBtn.addEventListener("click",function(){
+  $("anki-front").hidden=true;$("anki-back").hidden=false;$("bar-front").hidden=true;$("bar-back").hidden=false;
+  var ve=$("verso-explain");if(ve)ve.hidden=false;
+  $("card").scrollIntoView({behavior:"instant",block:"start"});
+ });
+ var ratingInfo={
+  again:["De novo (1dia(s)) — o cartão volta já amanhã, bem antes dos outros.","Errou ou não lembrou? Sem problema: o Anki traz este cartão de volta rapidinho, para você rever enquanto o gabarito ainda está fresco. É a repetição que transforma o erro de hoje no acerto de amanhã."],
+  hard:["Difícil (4dia(s)) — o cartão volta em 4 dias, mais cedo que o normal.","Você acertou, mas com esforço. O Anki entende o recado e agenda a próxima revisão para breve, antes que você esqueça. O que está quase lá recebe mais atenção."],
+  good:["Bom (7dia(s)) — a revisão espaça para daqui a 7 dias.","Acertou bem: o Anki confia e afasta a próxima revisão. Você só revê de novo quando estiver perto de esquecer — nem cedo demais, nem tarde demais."],
+  easy:["Fácil (13dia(s)) — o cartão espaça para daqui a 13 dias, e depois cada vez mais.","Acertou sem pensar: esse conteúdo já é seu. O Anki espaça bem a revisão e libera seu tempo para os cartões que você ainda erra. É assim que o estudo rende."]};
+ document.querySelectorAll("#card .rating-btn").forEach(function(btn){btn.addEventListener("click",function(){
+  document.querySelectorAll("#card .rating-btn").forEach(function(b){b.setAttribute("aria-pressed","false")});
+  btn.setAttribute("aria-pressed","true");
+  var info=ratingInfo[btn.getAttribute("data-rating")];
+  $("rating-title").textContent=info[0];$("rating-text").textContent=info[1];
+ })});
 }
 function pick(i){cur=i;render();document.getElementById("card").scrollIntoView({behavior:"smooth",block:"start"})}
-function pauseT(b){if(timer){clearInterval(timer);timer=null;b.textContent="Retomar"}else{b.textContent="Pausar";timer=setInterval(()=>{secs++;const el=$("clock");if(el)el.textContent=String(Math.floor(secs/60)).padStart(2,"0")+":"+String(secs%60).padStart(2,"0")},1000)}}
-function answer(b){
- const c=CARDS[cur],p=b.dataset.p,i=+b.dataset.i;
- const q=p==="main"?c.principal:c.resumo.exercicios[+p.slice(2)];
- const group=document.querySelectorAll(`.alt[data-p="${p}"]`);
- if(group[0].dataset.done)return;group.forEach(x=>x.dataset.done=1);
- const ok=i===q.correta;beep(ok);
- group[q.correta].classList.add("ok");if(!ok)b.classList.add("err");
- if(p==="main"){tries++;if(ok)hits++;const fb=$("fb");fb.style.display="block";fb.className="feedback "+(ok?"ok":"err");fb.textContent=ok?"Você acertou! Veja o gabarito comentado abaixo.":"Não foi dessa vez — a correta está em verde. Veja o gabarito comentado abaixo.";$("perf").textContent=`Desempenho nesta prévia: ${hits} acerto(s) em ${tries} resposta(s).`;showBack()}
- else{$("just"+p.slice(2)).style.display="block"}
-}
-function showBack(){$("back").style.display="block";$("showBtn").style.display="none"}
-function review(r){const d=$("done");d.style.display="block";d.textContent=`Marcado como “${r}” — no Anki, o cartão volta no prazo indicado acima do botão.`}
+var restartBtn=$("demo-restart");
+if(restartBtn)restartBtn.addEventListener("click",function(){render();document.getElementById("card").scrollIntoView({behavior:"instant",block:"start"})});
 render();
-
 </script>
 <script>
 (function () {
