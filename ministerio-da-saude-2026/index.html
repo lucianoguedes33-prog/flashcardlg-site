@@ -564,6 +564,26 @@
     .will-reveal{transform:none}
   }
 
+
+  /* Outros concursos disponíveis (catálogo) */
+  .other-contests{background:linear-gradient(180deg,#e9f4ee,var(--bg))}
+  .other-grid{display:grid;gap:22px;max-width:920px;margin:0 auto}
+  .contest-card{background:var(--card);color:var(--ink);border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 22px 48px rgba(4,20,46,.16);display:grid}
+  .contest-card .banner{background:var(--navy)}
+  .contest-card .banner img{width:100%;height:auto;display:block;object-fit:contain}
+  .contest-card .body{padding:24px;display:flex;flex-direction:column;gap:12px}
+  .contest-card .code{font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.78rem;color:var(--green-dark)}
+  .contest-card h3{font-size:1.55rem}
+  .contest-card .meta{color:var(--muted);font-weight:700}
+  .contest-card ul{margin:0;padding-left:20px;color:var(--ink)}
+  .contest-card li{text-align:left;margin:4px 0}
+  .contest-card .price{margin-top:auto}
+  .contest-card .price b{font-family:"Archivo",sans-serif;font-size:1.7rem}
+  .contest-card .price span{display:block;color:var(--muted);font-weight:700}
+  .contest-card .btn{text-align:center}
+  .other-all{text-align:center;margin-top:22px;font-weight:800}
+  @media(min-width:760px){.contest-card{grid-template-columns:1.05fr .95fr}.contest-card .banner{display:flex;align-items:center}}
+
   /* Suporte — formulário de contato */
   .support-section{padding:64px 0;background:linear-gradient(180deg,#e7f6ec,var(--bg))}
   .support-section .sec-head{text-align:center;margin-bottom:28px}
@@ -1061,7 +1081,34 @@
     </div>
   </section>
 
-  <section aria-labelledby="como-titulo">
+    <section class="other-contests" aria-labelledby="outros-titulo">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="outros-titulo">Outros concursos <em>disponíveis</em></h2>
+        <p>Todos os concursos prontos para vender ficam no mesmo catálogo, com o mesmo padrão de cartão: questões no estilo da banca, fonte em cada questão, gabarito comentado, mapa mental e resumo.</p>
+      </div>
+      <div class="other-grid">
+        <article class="contest-card">
+          <div class="banner"><img src="../assets/banner-policia-civil-pe-2026.jpg" alt="Flash Cards Polícia Civil de Pernambuco 2026" width="1600" height="900" loading="lazy" /></div>
+          <div class="body">
+            <p class="code">Policial · Banca Cebraspe</p>
+            <h3>Polícia Civil de Pernambuco 2026</h3>
+            <p class="meta">Provas em 07/03/2027 (Agente e Escrivão) e 14/03/2027 (Delegado) · 1.950 cartões · 5.850 questões</p>
+            <ul>
+              <li>Agente de Polícia — 500 cartões · R$ 45,00</li>
+              <li>Escrivão de Polícia — 500 cartões · R$ 45,00</li>
+              <li>Delegado de Polícia — 950 cartões · R$ 60,00</li>
+            </ul>
+            <p class="price"><b>R$ 45,00</b><span>Agente e Escrivão · Delegado R$ 60,00 · pagamento único · acesso por 1 ano</span></p>
+            <a class="btn" href="../policia-civil-pe-2026/">Ver a página do concurso</a>
+          </div>
+        </article>
+      </div>
+      <p class="other-all"><a href="../#concursos">Ver todos os concursos do catálogo</a></p>
+    </div>
+  </section>
+
+<section aria-labelledby="como-titulo">
     <div class="wrap">
       <div class="sec-head">
         <h2 id="como-titulo">Como funciona</h2>
