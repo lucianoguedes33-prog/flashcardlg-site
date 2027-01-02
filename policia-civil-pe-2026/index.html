@@ -100,7 +100,7 @@
   .cd b{display:block; font-family:"Archivo",sans-serif; font-size:1.9rem; font-weight:900; line-height:1; color:#fff; font-variant-numeric:tabular-nums}
   .cd span{font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#9fb8d8}
   .hero-cover{border-radius:var(--radius); overflow:hidden; box-shadow:0 30px 60px rgba(0,0,0,.45); border:1px solid rgba(255,255,255,.18)}
-  .hero-cover img{width:100%; height:auto}
+  .hero-cover img{width:100%; height:auto; display:block; object-fit:contain}
   .trust{margin-top:40px; display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
   .trust div{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.13); border-radius:14px; padding:14px 16px}
   .trust b{display:block; font-family:"Archivo",sans-serif; font-size:1.25rem; color:#fff}
@@ -539,7 +539,7 @@
     .sticky-cta{display:none}
   }
   @media (min-width:1020px){
-    .hero-grid{grid-template-columns:1.05fr .95fr}
+    .hero-grid{grid-template-columns:.95fr 1.05fr}
     .cargos-grid{grid-template-columns:repeat(3,1fr)}
   }
   @media (max-width:420px){
@@ -562,6 +562,26 @@
     .cargo,.cargo .cover img,.receive .box,.box-receive li{transition:none}
     .will-reveal{transform:none}
   }
+
+
+  /* Outros concursos disponíveis (catálogo) */
+  .other-contests{background:linear-gradient(180deg,#e9f4ee,var(--bg))}
+  .other-grid{display:grid;gap:22px;max-width:920px;margin:0 auto}
+  .contest-card{background:var(--card);color:var(--ink);border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 22px 48px rgba(4,20,46,.16);display:grid}
+  .contest-card .banner{background:var(--navy)}
+  .contest-card .banner img{width:100%;height:auto;display:block;object-fit:contain}
+  .contest-card .body{padding:24px;display:flex;flex-direction:column;gap:12px}
+  .contest-card .code{font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.78rem;color:var(--green-dark)}
+  .contest-card h3{font-size:1.55rem}
+  .contest-card .meta{color:var(--muted);font-weight:700}
+  .contest-card ul{margin:0;padding-left:20px;color:var(--ink)}
+  .contest-card li{text-align:left;margin:4px 0}
+  .contest-card .price{margin-top:auto}
+  .contest-card .price b{font-family:"Archivo",sans-serif;font-size:1.7rem}
+  .contest-card .price span{display:block;color:var(--muted);font-weight:700}
+  .contest-card .btn{text-align:center}
+  .other-all{text-align:center;margin-top:22px;font-weight:800}
+  @media(min-width:760px){.contest-card{grid-template-columns:1.05fr .95fr}.contest-card .banner{display:flex;align-items:center}}
 
   /* Suporte — formulário de contato */
   .support-section{padding:64px 0;background:linear-gradient(180deg,#e7f6ec,var(--bg))}
@@ -663,7 +683,7 @@
         </div>
       </div>
       <figure class="hero-cover" style="margin:0">
-        <img src="../assets/banner-policia-civil-pe-2026.jpg" alt="Flash Cards LG — Polícia Civil de Pernambuco, Flash Cards no Estilo da Banca (Cebraspe): Agente, Escrivão e Delegado" width="1200" height="630" />
+        <img src="../assets/banner-policia-civil-pe-2026.jpg" alt="Flash Cards LG — Polícia Civil de Pernambuco, Flash Cards no Estilo da Banca (Cebraspe): Agente, Escrivão e Delegado" width="1600" height="900" />
       </figure>
     </div>
     <div class="trust">
@@ -819,6 +839,32 @@
         </article>
       </div>
       <p class="cargos-note">Vai prestar para mais de um cargo? Sem problema: <strong>outro cargo pode ser desbloqueado depois</strong>, comprando a oferta dele. Você só paga pelos cargos que realmente vai disputar. O material treina a <strong>prova objetiva</strong> do seu cargo; ele não substitui a preparação para a prova discursiva, a peça prático-profissional ou a prova oral previstas no edital.</p>
+    </div>
+  </section>
+
+  <section class="other-contests" aria-labelledby="outros-titulo">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="outros-titulo">Outros concursos <em>disponíveis</em></h2>
+        <p>Todos os concursos prontos para vender ficam no mesmo catálogo, com o mesmo padrão de cartão: questões no estilo da banca, fonte em cada questão, gabarito comentado, mapa mental e resumo.</p>
+      </div>
+      <div class="other-grid">
+        <article class="contest-card">
+          <div class="banner"><img src="../assets/og-image.jpg" alt="Flash Cards Ministério da Saúde 2026" width="1200" height="630" loading="lazy" /></div>
+          <div class="body">
+            <p class="code">Saúde · Banca Instituto Avalia</p>
+            <h3>Ministério da Saúde 2026</h3>
+            <p class="meta">Prova em 17/01/2027 · 2.395 cartões · 7.185 questões</p>
+            <ul>
+              <li>6 cargos: Técnico Administrativo, Analista de Dados e Controle de Qualidade, Analista de Requisitos Processuais, Analista Técnico em Edificações, Analista Técnico em Equipamentos e Gestor</li>
+              <li>372 cartões por cargo (535 no Gestor), todos os tópicos do edital</li>
+            </ul>
+            <p class="price"><b>R$ 45,00</b><span>por cargo · pagamento único · acesso por 1 ano</span></p>
+            <a class="btn" href="../ministerio-da-saude-2026/">Ver a página do concurso</a>
+          </div>
+        </article>
+      </div>
+      <p class="other-all"><a href="../#concursos">Ver todos os concursos do catálogo</a></p>
     </div>
   </section>
 
