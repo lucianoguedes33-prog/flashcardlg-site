@@ -601,9 +601,11 @@
 .pcpe-card .timer button{border:1px solid #cbd5e1;background:#f1f5f9;border-radius:999px;padding:3px 10px;cursor:pointer;margin-left:6px;font:inherit}
 .pcpe-card .tag{display:inline-block;background:#dcfce7;color:#166534;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;margin:16px 0 4px}
 .pcpe-card .q{text-align:justify;line-height:1.65;font-size:17px;margin-top:10px}
-.pcpe-card .alt{display:block;width:100%;text-align:justify;cursor:pointer;border:1.5px solid #d7e0ea;background:#f8fafc;border-radius:12px;padding:13px 15px;margin:10px 0;font:inherit;font-size:15.5px;line-height:1.55;color:#14202e}
-.pcpe-card .alt:hover{border-color:#16a34a}.pcpe-card .alt b{color:#0a2a4a;margin-right:8px}
+.pcpe-card .alt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;cursor:pointer;border:1.5px solid #d7e0ea;background:#f8fafc;border-radius:12px;padding:13px 15px;margin:10px 0;font:inherit;font-size:15.5px;line-height:1.55;color:#14202e}
+.pcpe-card .alt:hover{border-color:#16a34a}
+.pcpe-card .alt b{flex:0 0 30px;width:30px;height:30px;border-radius:8px;background:#0a2a4a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;margin:0}
 .pcpe-card .alt.ok{background:#dcfce7;border-color:#16a34a}.pcpe-card .alt.err{background:#fee2e2;border-color:#dc2626}
+.pcpe-card .alt.ok b{background:#15803d}.pcpe-card .alt.err b{background:#b91c1c}
 .pcpe-card .feedback{font-weight:700;margin:12px 0;display:none}.pcpe-card .feedback.ok{color:#15803d}.pcpe-card .feedback.err{color:#b91c1c}
 .pcpe-card .perf{color:#5b6b7d;font-size:14px;margin-top:6px}
 .pcpe-card .show{display:block;width:100%;cursor:pointer;border:0;background:#0a2a4a;color:#fff;border-radius:12px;padding:15px;font:inherit;font-size:16px;font-weight:800;margin-top:18px}
@@ -903,7 +905,7 @@ let cur=0, hits=0, tries=0, secs=0, timer=null, answered=false;
 const $=id=>document.getElementById(id);
 function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function beep(ok){try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=ok?880:220;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.12,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.35);o.start();o.stop(a.currentTime+.35)}catch(e){}}
-function altHTML(q,prefix){return q.alternativas.map((a,i)=>`<button class="alt" data-p="${prefix}" data-i="${i}"><b>${L[i]})</b>${esc(a)}</button>`).join("")}
+function altHTML(q,prefix){return q.alternativas.map((a,i)=>`<button class="alt" data-p="${prefix}" data-i="${i}"><b>${L[i]}</b><span>${esc(a)}</span></button>`).join("")}
 function fontes(c){const s=[];const add=o=>{if(o&&o.fundamento&&!s.includes(o.fundamento))s.push(o.fundamento)};add(c.principal.origem);c.resumo.exercicios.forEach(e=>add(e.origem));return s}
 function render(){
  const c=CARDS[cur];answered=false;secs=0;clearInterval(timer);
